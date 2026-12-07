@@ -80,3 +80,9 @@ describe('contacto', () => {
     expect(documents.portfolio).toBeNull();
   });
 });
+
+describe('trayectoria', () => {
+  it('tiene los seis capítulos del brief en orden', () => {
+    expect(journey.map((j) => j.id)).toEqual(['fagren-one', 'maia', 'tec', 'suut', 'coparmex', 'future']);
+  });
+});

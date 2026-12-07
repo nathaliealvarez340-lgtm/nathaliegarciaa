@@ -32,6 +32,7 @@ export const WhatsAppIcon = (props: SVGProps<SVGSVGElement>) => (
 
 export const LinktreeIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...props}>
-    <path d="M12 21.25v-7.5M12 13.75 6 7.75M12 13.75l6-6M12 13.75V2.75M4 13.75h16" />
+    {/* Enlaces agrupados (sin forma de estrella): tres líneas que salen de un mismo tronco */}
+    <path d="M12 21v-8M12 13H5V4M12 13h7V4M12 13V3" />
   </svg>
 );

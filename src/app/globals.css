@@ -1,28 +1,39 @@
 @import 'tailwindcss';
 
 /* =========================================================
-   Tokens de diseño · Nathalie Garcia A.
-   EXECUTIVE EDITORIAL × DIGITAL LUXURY × INTELLIGENT MOTION
+   Nathalie Garcia A. · Sistema visual
+   Dirección: monografía ejecutiva sobre negro profundo.
+   Paleta corta: tres neutros minerales + granate como único acento
+   (borgoña y ciruela solo como superficies profundas).
+   Tipografía: Archivo (variable, con eje de anchura) + IBM Plex Mono.
+   Regla absoluta: no se usan cursivas en ningún elemento.
    ========================================================= */
 
 @theme {
-  --color-ink: #050505;
-  --color-graphite: #111111;
-  --color-graphite-2: #171717;
-  --color-paper: #f5f5f5;
-  --color-mute: #a1a1aa;
-  --color-line: rgb(245 245 245 / 0.1);
-  --color-line-strong: rgb(245 245 245 / 0.2);
-  --color-magenta: #ca1261;
-  --color-violet: #8c20ae;
-  --color-rose: #d14385;
+  /* Neutros */
+  --color-ink: #070708;
+  --color-carbon: #0e0e10;
+  --color-graphite: #18181b;
+  --color-steel: #2a2a2f;
+  --color-platinum: #a9acb3;
+  --color-mineral: #eceae4;
 
-  --font-sans: var(--font-grotesk), 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: var(--font-instrument), 'Times New Roman', serif;
+  /* Acento (único) */
+  --color-garnet: #b0234f;
+  --color-signal: #e0628c;
+
+  /* Superficies profundas */
+  --color-burgundy: #3a0c1d;
+  --color-plum: #211320;
+
+  --color-line: rgb(236 234 228 / 0.1);
+  --color-line-strong: rgb(236 234 228 / 0.22);
+
+  --font-sans: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
-  --radius-md: 8px;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-cine: cubic-bezier(0.7, 0, 0.2, 1);
@@ -32,11 +43,9 @@
 }
 
 :root {
-  --grad-brand: linear-gradient(100deg, #8c20ae 0%, #ca1261 55%, #d14385 100%);
-  --grad-brand-soft: linear-gradient(100deg, rgb(140 32 174 / 0.35), rgb(202 18 97 / 0.25) 55%, rgb(209 67 133 / 0.2));
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section: clamp(6rem, 13vw, 11rem);
-  --nav-h: 4.5rem;
+  --gutter: clamp(1.25rem, 3.6vw, 3.5rem);
+  --section: clamp(5.5rem, 10vw, 9rem);
+  --maxw: 1560px;
   color-scheme: dark;
 }
 
@@ -63,27 +72,41 @@ html.lenis body {
 
 body {
   background: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-mineral);
   font-family: var(--font-sans);
-  font-feature-settings: 'ss01', 'ss02';
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
+/* Sin cursivas: ni en etiquetas semánticas ni por estilos heredados del navegador. */
+em,
+i,
+cite,
+dfn,
+var,
+address,
+q {
+  font-style: normal;
+}
+
 ::selection {
-  background: var(--color-magenta);
-  color: var(--color-paper);
+  background: var(--color-garnet);
+  color: var(--color-mineral);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--color-rose);
+  outline: 1.5px solid var(--color-signal);
   outline-offset: 3px;
 }
 
-/* ---------- Utilidades editoriales ---------- */
+/* ---------- Utilidades de composición ---------- */
 @utility container-x {
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
@@ -91,126 +114,79 @@ body {
   padding-block: var(--section);
 }
 
+/* Metadatos en mono: índices, etiquetas y anotaciones */
 @utility label {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
-@utility text-gradient {
-  background: var(--grad-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Titulares de sección: firmes, nunca desproporcionados */
+@utility headline {
+  font-family: var(--font-sans);
+  font-weight: 560;
+  font-size: clamp(2.1rem, 4.4vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-@utility display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+/* Versión expandida de Archivo para nombres propios y marcas */
+@utility wide {
+  font-stretch: 118%;
+  font-variation-settings: 'wdth' 118;
 }
 
-/* Glassmorphism controlado: un solo nivel de desenfoque, borde fino, sin brillos líquidos */
+@utility condensed {
+  font-stretch: 82%;
+  font-variation-settings: 'wdth' 82;
+}
+
+/* Vidrio controlado sobre negro: un solo nivel de desenfoque, borde fino, sin brillos */
 @utility glass {
-  background: linear-gradient(180deg, rgb(23 23 23 / 0.62), rgb(17 17 17 / 0.48));
+  background: rgb(14 14 16 / 0.8);
   border: 1px solid var(--color-line);
   box-shadow:
-    inset 0 1px 0 rgb(245 245 245 / 0.06),
-    0 24px 48px -24px rgb(0 0 0 / 0.7);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
+    inset 0 1px 0 rgb(236 234 228 / 0.05),
+    0 18px 40px -22px rgb(0 0 0 / 0.85);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
 }
 
-/* ---------- Textura digital ---------- */
+/* Retícula de columnas visible (fondo técnico) */
+.rule-grid {
+  background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+
+/* Grano fotográfico muy sutil (textura, no decoración) */
 .grain {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.4s steps(6) infinite;
-}
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-1%, 3%); }
-  80% { transform: translate(3%, -1%); }
 }
 
-.scanlines {
-  background-image: repeating-linear-gradient(0deg, rgb(5 5 5 / 0.35) 0 1px, transparent 1px 4px);
+/* Ocultar barras de desplazamiento en carriles horizontales táctiles */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.grid-lines {
-  background-image:
-    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+@keyframes pulse-mark {
+  50% {
+    opacity: 0.3;
+  }
 }
-
-/* Degradado animado de marca (lineal) */
-.brand-sweep {
-  background: linear-gradient(100deg, #8c20ae, #ca1261, #d14385, #8c20ae);
-  background-size: 300% 100%;
-  animation: sweep 10s linear infinite;
-}
-@keyframes sweep {
-  to { background-position: -300% 0; }
-}
-
-/* Contorno tipográfico */
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(245 245 245 / 0.45);
-}
-
-/* Botón con iluminación reactiva (sigue al cursor con --x) */
-.btn-light {
-  --x: 50%;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.btn-light::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(100deg, transparent calc(var(--x) - 40%), rgb(209 67 133 / 0.35) var(--x), transparent calc(var(--x) + 40%));
-  opacity: 0;
-  transition: opacity 0.4s var(--ease-expo);
-}
-.btn-light:hover::before,
-.btn-light:focus-visible::before {
-  opacity: 1;
-}
-
-/* Marquesina */
-@keyframes marquee {
-  to { transform: translate3d(-50%, 0, 0); }
-}
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-
-/* Indicador de scroll */
-@keyframes scroll-cue {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(100%); }
-}
-.animate-scroll-cue {
-  animation: scroll-cue 2.2s var(--ease-cine) infinite;
-}
-
-@keyframes pulse-dot {
-  50% { opacity: 0.25; }
-}
-.animate-pulse-dot {
-  animation: pulse-dot 2.4s var(--ease-cine) infinite;
+.animate-pulse-mark {
+  animation: pulse-mark 2.4s var(--ease-cine) infinite;
 }
 
 /* ---------- Movimiento reducido ---------- */

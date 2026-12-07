@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, Space_Grotesk } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '../globals.css';
 import { isLocale, localeNames, locales } from '@/i18n/config';
@@ -10,19 +10,21 @@ import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { Navigation } from '@/components/nav/Navigation';
 import { Footer } from '@/components/sections/Footer';
-import { ChapterProgress } from '@/components/nav/ChapterProgress';
 
-const grotesk = Space_Grotesk({
+// Una sola familia de texto (Archivo, con eje de anchura) y una mono para metadatos. Solo estilo normal: sin cursivas.
+const archivo = Archivo({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-grotesk',
+  axes: ['wdth'],
+  style: ['normal'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
-const instrument = Instrument_Serif({
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin', 'latin-ext'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument',
+  weight: ['400', '500'],
+  style: ['normal'],
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
@@ -33,7 +35,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#070708',
   colorScheme: 'dark',
 };
 
@@ -84,11 +86,11 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
   };
 
   return (
-    <html lang={localeNames[locale].htmlLang} className={`${grotesk.variable} ${instrument.variable}`}>
+    <html lang={localeNames[locale].htmlLang} className={`${archivo.variable} ${plexMono.variable}`}>
       <body>
         <a
           href="#contenido"
-          className="label fixed left-4 top-4 z-[100] -translate-y-[200%] bg-paper px-4 py-3 text-ink transition-transform focus:translate-y-0"
+          className="label fixed left-4 top-4 z-[100] -translate-y-[200%] bg-mineral px-4 py-3 text-ink transition-transform focus:translate-y-0"
         >
           {t.ui.skip}
         </a>
@@ -101,7 +103,6 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
           <Navigation locale={locale} t={t} />
           <main id="contenido">{children}</main>
           <Footer locale={locale} t={t} />
-          <ChapterProgress t={t} />
         </MotionProvider>
         <div className="grain" aria-hidden="true" />
       </body>

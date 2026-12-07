@@ -35,12 +35,12 @@ export function LanguageSwitcher({ locale, t, compact = false }: { locale: Local
               if (window.location.hash) event.currentTarget.href = `/${l}${rest}${window.location.hash}`;
             }}
             className={`label relative grid h-9 place-items-center rounded-sm ${compact ? 'w-8' : 'w-9'} transition-colors duration-300 ${
-              current ? 'text-paper' : 'text-mute hover:bg-paper/[0.06] hover:text-paper'
+              current ? 'text-mineral' : 'text-platinum hover:bg-mineral/[0.06] hover:text-mineral'
             }`}
           >
             <span className="sr-only">{localeNames[l].long}</span>
             <span aria-hidden="true">{localeNames[l].short}</span>
-            {current && <span aria-hidden="true" className="absolute inset-x-2 bottom-1 h-px bg-[image:var(--grad-brand)]" />}
+            {current && <span aria-hidden="true" className="absolute inset-x-2 bottom-1 h-px bg-signal" />}
           </a>
         );
       })}

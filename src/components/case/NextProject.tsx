@@ -13,16 +13,16 @@ export function NextProject({ href, label, name, category, children }: { href: s
       >
         {children}
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,#050505,rgb(5_5_5/0.6))]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,#070708,rgb(7_7_8/0.6))]" aria-hidden="true" />
       <div className="container-x relative flex items-end justify-between gap-6 py-20 lg:py-28">
         <div>
-          <p className="label text-mute">{label}</p>
-          <p className="mt-4 font-sans text-[clamp(2.6rem,8vw,8rem)] font-semibold leading-[0.85] tracking-[-0.06em] transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-x-3">
+          <p className="label text-platinum">{label}</p>
+          <p className="wide mt-4 text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.03em] transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-x-3">
             {name}
           </p>
-          <p className="mt-4 font-serif text-xl italic text-mute">{category}</p>
+          <p className="mt-4 text-xl text-platinum">{category}</p>
         </div>
-        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-xs border border-line-strong transition-colors duration-500 group-hover:border-transparent group-hover:bg-[image:var(--grad-brand)]">
+        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-xs border border-line-strong transition-colors duration-500 group-hover:border-garnet group-hover:bg-garnet">
           <ArrowRight size={24} strokeWidth={1.4} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1" />
         </span>
       </div>

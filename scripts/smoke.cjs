@@ -5,7 +5,8 @@
  *
  * Verifica: 6 resoluciones del brief, 3 idiomas, redirección y preferencia de idioma,
  * navegación expandible, menú móvil, desbordamientos, errores de consola, casos de estudio,
- * sitemap/robots, ausencia de formas circulares decorativas y de botones de descarga.
+ * sitemap/robots, ausencia de formas circulares decorativas, de cursivas y de botones de descarga,
+ * y la trayectoria horizontal (fijada en escritorio, carril táctil en móvil y con movimiento reducido).
  */
 const { spawn } = require('node:child_process');
 const path = require('node:path');
@@ -136,6 +137,23 @@ async function main(browser) {
       );
       check(round === 0, `[${label}] sin burbujas ni esferas`);
 
+      const italics = await page.evaluate(() => Array.from(document.querySelectorAll('body *')).filter((el) => getComputedStyle(el).fontStyle === 'italic').length);
+      check(italics === 0, `[${label}] sin cursivas (${italics})`);
+
+      // Trayectoria: escritorio fijada + scrub horizontal; móvil/tablet: carril táctil
+      const tray = await page.evaluate(async (vh) => {
+        const sec = document.getElementById('trayectoria');
+        const track = sec.querySelector('ol');
+        const top = sec.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo(0, top + (sec.offsetHeight - vh) * 0.6);
+        await new Promise((r) => setTimeout(r, 1500));
+        const r = { pinned: sec.offsetHeight > vh * 2, transform: getComputedStyle(track).transform, chapters: sec.querySelectorAll('article').length, label: sec.querySelector('[aria-live]').textContent };
+        return r;
+      }, h);
+      check(tray.chapters === 6, `[${label}] la trayectoria tiene 6 capítulos`);
+      if (w >= 1024) check(tray.pinned && tray.transform !== 'none' && !tray.label.startsWith('01'), `[${label}] trayectoria fijada con desplazamiento horizontal (${tray.label.trim()})`);
+      else check(!tray.pinned, `[${label}] trayectoria como carril táctil`);
+
       check(errors.length === 0, `[${label}] sin errores de consola${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
       await context.close();
     }
@@ -169,6 +187,16 @@ async function main(browser) {
     const own = await page.locator('#proyectos a[href*="/work/"]').count();
     check(own === 2, `el filtro "Productos propios" muestra 2 proyectos (${own})`);
 
+    // Vista previa animada de un caso
+    await page.locator('#proyectos button[aria-pressed]').nth(0).click();
+    await wait(800);
+    await page.locator('#proyectos button[aria-label]').first().click();
+    await wait(1200);
+    check(await page.locator('[role="dialog"]').isVisible(), 'la vista previa del caso se abre');
+    await page.keyboard.press('Escape');
+    await wait(900);
+    check((await page.locator('[role="dialog"]').count()) === 0, 'la vista previa se cierra con Escape');
+
     for (const slug of ['industrial-dryx', 'ntt-data', 'orbit-nexus']) {
       for (const locale of locales) {
         const res = await page.goto(`${BASE}/${locale}/work/${slug}`, { waitUntil: 'networkidle' });
@@ -198,6 +226,8 @@ async function main(browser) {
     check(!(await page.evaluate(() => document.documentElement.classList.contains('lenis'))), 'prefers-reduced-motion desactiva el smooth scroll');
     const opacity = await page.evaluate(() => getComputedStyle(document.querySelector('#perfil h2')).opacity);
     check(opacity === '1', 'con movimiento reducido el contenido es visible sin animar');
+    const trayH = await page.evaluate(() => document.getElementById('trayectoria').offsetHeight);
+    check(trayH < 1800, `con movimiento reducido la trayectoria no se fija (${trayH}px)`);
     check(errors.length === 0, 'movimiento reducido sin errores');
     await context.close();
   }
