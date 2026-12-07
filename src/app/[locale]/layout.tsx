@@ -10,6 +10,7 @@ import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { Navigation } from '@/components/nav/Navigation';
 import { Footer } from '@/components/sections/Footer';
+import { ChapterProgress } from '@/components/nav/ChapterProgress';
 
 const grotesk = Space_Grotesk({
   subsets: ['latin', 'latin-ext'],
@@ -100,6 +101,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
           <Navigation locale={locale} t={t} />
           <main id="contenido">{children}</main>
           <Footer locale={locale} t={t} />
+          <ChapterProgress t={t} />
         </MotionProvider>
         <div className="grain" aria-hidden="true" />
       </body>

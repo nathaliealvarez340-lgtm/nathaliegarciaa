@@ -11,6 +11,8 @@ import { ProjectVisual } from '@/components/visuals/ProjectVisual';
 import { SplitText } from '@/components/motion/SplitText';
 import { Reveal } from '@/components/motion/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { ProjectIndex } from './ProjectIndex';
+import { LayoutGrid, List } from 'lucide-react';
 
 type Filter = 'all' | ProjectType;
 const filters: Filter[] = ['all', 'client', 'own', 'professional', 'academic', 'institutional'];
@@ -25,6 +27,7 @@ const span: Record<Project['size'], string> = {
 
 export function Projects({ locale, t }: { locale: Locale; t: Dictionary }) {
   const [filter, setFilter] = useState<Filter>('all');
+  const [view, setView] = useState<'grid' | 'index'>('grid');
   const reduce = useReducedMotion();
   const list = useMemo(() => (filter === 'all' ? projects : projects.filter((p) => p.type === filter)), [filter]);
   const counts = useMemo(() => {
@@ -39,7 +42,7 @@ export function Projects({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div className="container-x relative">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Eyebrow index="06">{t.projects.eyebrow}</Eyebrow>
+            <Eyebrow index="07">{t.projects.eyebrow}</Eyebrow>
             <h2 className="mt-8 font-sans text-[clamp(3.2rem,9.5vw,9.5rem)] font-semibold leading-[0.85] tracking-[-0.06em]">
               <SplitText text={t.projects.title} by="words" />
             </h2>
@@ -50,8 +53,9 @@ export function Projects({ locale, t }: { locale: Locale; t: Dictionary }) {
         </div>
 
         {/* Filtros por tipo de proyecto */}
-        <div role="toolbar" aria-label={t.projects.labels.type} className="-mx-[var(--gutter)] mt-14 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none]">
-          <div className="flex min-w-max gap-2 border-b border-line pb-4">
+        <div className="mt-14 flex flex-col gap-4 border-b border-line pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div role="toolbar" aria-label={t.projects.labels.type} className="-mx-[var(--gutter)] overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] lg:mx-0 lg:px-0">
+          <div className="flex min-w-max gap-2">
             {filters.map((f) => (
               <button
                 key={f}
@@ -68,7 +72,26 @@ export function Projects({ locale, t }: { locale: Locale; t: Dictionary }) {
             ))}
           </div>
         </div>
+        <div role="group" aria-label={`${t.projects.views.grid} / ${t.projects.views.index}`} className="flex shrink-0 gap-1 self-start rounded-xs border border-line p-1 lg:self-auto">
+          {(['grid', 'index'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => setView(v)}
+              className={`flex h-9 items-center gap-2 rounded-xs px-3 text-sm transition-colors ${view === v ? 'bg-paper text-ink' : 'text-mute hover:text-paper'}`}
+            >
+              {v === 'grid' ? <LayoutGrid size={15} strokeWidth={1.5} aria-hidden="true" /> : <List size={15} strokeWidth={1.5} aria-hidden="true" />}
+              {t.projects.views[v]}
+            </button>
+          ))}
+        </div>
+        </div>
 
+        {view === 'index' ? (
+          <ProjectIndex list={list} locale={locale} t={t} />
+        ) : (
+        <>
         {/* Bento editorial (escritorio) / tarjetas horizontales (móvil) */}
         <motion.ul
           layout={!reduce}
@@ -90,6 +113,8 @@ export function Projects({ locale, t }: { locale: Locale; t: Dictionary }) {
             ))}
           </AnimatePresence>
         </motion.ul>
+        </>
+        )}
       </div>
     </div>
   );

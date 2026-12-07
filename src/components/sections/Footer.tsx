@@ -32,6 +32,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[70%] bg-[linear-gradient(0deg,rgb(140_32_174/0.28),rgb(202_18_97/0.1)_40%,transparent)]" />
 
       <div className="container-x relative">
+        <p className="mb-10 font-serif text-[clamp(1.4rem,2.4vw,2.2rem)] italic text-mute">{t.footer.thanks}</p>
         <p className="sr-only">{t.footer.statement}</p>
         <div aria-hidden="true" className="select-none font-sans font-semibold uppercase leading-[0.8] tracking-[-0.065em]">
           <motion.span style={{ x: x1 }} className="block text-[clamp(3rem,14.2vw,16rem)]">

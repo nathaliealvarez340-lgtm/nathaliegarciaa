@@ -37,7 +37,7 @@ export function Method({ t }: { t: Dictionary }) {
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgb(140_32_174/0.08)_50%,transparent)]" />
           <div className="container-x relative grid grid-cols-12 gap-8">
             <div className="col-span-5">
-              <Eyebrow index="04">{t.method.eyebrow}</Eyebrow>
+              <Eyebrow index="05">{t.method.eyebrow}</Eyebrow>
               <h2 className="display mt-8 text-[clamp(3rem,5.6vw,5.6rem)]">
                 <SplitText text={t.method.title} />
               </h2>
@@ -103,7 +103,7 @@ export function Method({ t }: { t: Dictionary }) {
 
       {/* ---------- Móvil / tablet ---------- */}
       <div className="container-x section-y lg:hidden">
-        <Eyebrow index="04">{t.method.eyebrow}</Eyebrow>
+        <Eyebrow index="05">{t.method.eyebrow}</Eyebrow>
         <h2 className="display mt-8 text-[clamp(2.6rem,9vw,4.4rem)]">
           <SplitText text={t.method.title} />
         </h2>

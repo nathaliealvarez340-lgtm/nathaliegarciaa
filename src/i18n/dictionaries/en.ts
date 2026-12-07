@@ -18,6 +18,8 @@ const en: Dictionary = {
     notFoundTitle: 'This page does not exist.',
     notFoundBody: 'The link may have changed. Head back home to keep exploring.',
     backHome: 'Back to home',
+    chapter: 'Chapter',
+    progress: 'Progress',
     current: 'Current section',
   },
   nav: {
@@ -85,6 +87,17 @@ const en: Dictionary = {
     synthesis: 'Where they meet, ideas become solutions.',
     hint: 'Explore each discipline',
   },
+  now: {
+    eyebrow: 'Right now',
+    title: 'Currently.',
+    rows: [
+      { label: 'Based in', value: 'Mexico City' },
+      { label: 'Building', value: 'MAIA and Orbit Nexus, a financial and administrative system in development' },
+      { label: 'Studying', value: 'Business Strategy and Transformation at Tecnológico de Monterrey' },
+      { label: 'Learning', value: 'Python and SQL' },
+      { label: 'Open to', value: 'Professional opportunities, projects and strategic collaborations' },
+    ],
+  },
   journey: {
     eyebrow: 'Journey',
     title: 'Building also means evolving.',
@@ -97,6 +110,14 @@ const en: Dictionary = {
     },
     founded: 'Founded on March 13, 2025',
     activities: 'Activities',
+    story: [
+    { lead: 'I started with an idea of my own:', key: 'FAGREN ONE,', tail: 'a consultancy that sparked my interest in strategy.' },
+    { lead: 'That drive evolved into', key: 'MAIA,', tail: 'founded on March 13, 2025.' },
+    { lead: 'I study Business Strategy and Transformation at', key: 'Tecnológico de Monterrey.', tail: '' },
+    { lead: 'I learned how a business runs from the inside at', key: 'SUUT.', tail: '' },
+    { lead: 'And collaborative leadership as Vice President of a university chapter of', key: 'COPARMEX.', tail: '' },
+    { lead: 'Today I build my own products, such as', key: 'Orbit Nexus,', tail: 'and projects for clients across different sectors.' },
+  ],
     evolution: 'Entrepreneurial evolution',
   },
   method: {
@@ -166,6 +187,7 @@ const en: Dictionary = {
       inDevelopment: 'In development',
       visualAlt: 'Provisional abstract composition for the project',
     },
+    views: { grid: 'Mosaic', index: 'Index' },
     caseTitle: 'Case study',
   },
   value: {
@@ -237,6 +259,7 @@ const en: Dictionary = {
     navigate: 'Navigate',
     connect: 'Connect',
     rights: 'All rights reserved.',
+    thanks: 'Thank you for following this story.',
     crafted: 'Designed and developed with intention.',
   },
 };

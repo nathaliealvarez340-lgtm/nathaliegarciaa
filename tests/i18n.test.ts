@@ -9,8 +9,15 @@ const shape = (value: unknown, path = ''): string[] => {
   return [path];
 };
 
+/** Todos los textos, salvo `tail` (final opcional de una frase de la narrativa). */
 const strings = (value: unknown): string[] =>
-  Array.isArray(value) ? value.flatMap(strings) : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : typeof value === 'string' ? [value] : [];
+  Array.isArray(value)
+    ? value.flatMap(strings)
+    : value && typeof value === 'object'
+      ? Object.entries(value).flatMap(([k, v]) => (k === 'tail' ? [] : strings(v)))
+      : typeof value === 'string'
+        ? [value]
+        : [];
 
 describe('diccionarios', () => {
   it('los tres idiomas tienen exactamente la misma estructura', () => {

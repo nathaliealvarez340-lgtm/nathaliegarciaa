@@ -22,6 +22,8 @@ const es = {
     notFoundTitle: 'Esta página no existe.',
     notFoundBody: 'Quizá el enlace cambió. Vuelve al inicio para seguir explorando.',
     backHome: 'Volver al inicio',
+    chapter: 'Capítulo',
+    progress: 'Recorrido',
     current: 'Sección actual',
   },
   nav: {
@@ -89,6 +91,17 @@ const es = {
     synthesis: 'Donde se cruzan, las ideas se convierten en soluciones.',
     hint: 'Explora cada disciplina',
   },
+  now: {
+    eyebrow: 'Ahora mismo',
+    title: 'En este momento.',
+    rows: [
+      { label: 'Base', value: 'Ciudad de México' },
+      { label: 'Construyendo', value: 'MAIA y Orbit Nexus, un sistema financiero y administrativo en desarrollo' },
+      { label: 'Estudiando', value: 'Estrategia y Transformación de Negocios en el Tecnológico de Monterrey' },
+      { label: 'Aprendiendo', value: 'Python y SQL' },
+      { label: 'Abierta a', value: 'Oportunidades profesionales, proyectos y colaboraciones estratégicas' },
+    ],
+  },
   journey: {
     eyebrow: 'Trayectoria',
     title: 'Construir también significa evolucionar.',
@@ -101,6 +114,14 @@ const es = {
     },
     founded: 'Fundada el 13 de marzo de 2025',
     activities: 'Actividades',
+    story: [
+    { lead: 'Empecé con una idea propia:', key: 'FAGREN ONE,', tail: 'una consultoría que despertó mi interés por la estrategia.' },
+    { lead: 'Esa inquietud evolucionó en', key: 'MAIA,', tail: 'fundada el 13 de marzo de 2025.' },
+    { lead: 'Me formo en Estrategia y Transformación de Negocios en el', key: 'Tecnológico de Monterrey.', tail: '' },
+    { lead: 'Aprendí la operación de un negocio desde dentro en', key: 'SUUT.', tail: '' },
+    { lead: 'Y el liderazgo colaborativo como vicepresidenta de un capítulo universitario de', key: 'COPARMEX.', tail: '' },
+    { lead: 'Hoy construyo productos propios como', key: 'Orbit Nexus', tail: 'y proyectos para clientes de distintos sectores.' },
+  ],
     evolution: 'Evolución emprendedora',
   },
   method: {
@@ -170,6 +191,7 @@ const es = {
       inDevelopment: 'En desarrollo',
       visualAlt: 'Composición abstracta provisional del proyecto',
     },
+    views: { grid: 'Mosaico', index: 'Índice' },
     caseTitle: 'Caso de estudio',
   },
   value: {
@@ -241,6 +263,7 @@ const es = {
     navigate: 'Navegación',
     connect: 'Conecta',
     rights: 'Todos los derechos reservados.',
+    thanks: 'Gracias por recorrer esta historia.',
     crafted: 'Diseñado y desarrollado con intención.',
   },
 };

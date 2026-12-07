@@ -18,6 +18,8 @@ const it: Dictionary = {
     notFoundTitle: 'Questa pagina non esiste.',
     notFoundBody: 'Forse il link è cambiato. Torna alla home per continuare a esplorare.',
     backHome: 'Torna alla home',
+    chapter: 'Capitolo',
+    progress: 'Percorso',
     current: 'Sezione attuale',
   },
   nav: {
@@ -85,6 +87,17 @@ const it: Dictionary = {
     synthesis: 'Dove si incontrano, le idee diventano soluzioni.',
     hint: 'Esplora ogni disciplina',
   },
+  now: {
+    eyebrow: 'In questo momento',
+    title: 'Adesso.',
+    rows: [
+      { label: 'Sede', value: 'Città del Messico' },
+      { label: 'Sto costruendo', value: 'MAIA e Orbit Nexus, un sistema finanziario e amministrativo in sviluppo' },
+      { label: 'Sto studiando', value: 'Strategia e Trasformazione del Business al Tecnológico de Monterrey' },
+      { label: 'Sto imparando', value: 'Python e SQL' },
+      { label: 'Aperta a', value: 'Opportunità professionali, progetti e collaborazioni strategiche' },
+    ],
+  },
   journey: {
     eyebrow: 'Percorso',
     title: 'Costruire significa anche evolvere.',
@@ -97,6 +110,14 @@ const it: Dictionary = {
     },
     founded: 'Fondata il 13 marzo 2025',
     activities: 'Attività',
+    story: [
+    { lead: 'Ho iniziato con un’idea mia:', key: 'FAGREN ONE,', tail: 'una società di consulenza che ha acceso il mio interesse per la strategia.' },
+    { lead: 'Quella spinta si è evoluta in', key: 'MAIA,', tail: 'fondata il 13 marzo 2025.' },
+    { lead: 'Studio Strategia e Trasformazione del Business al', key: 'Tecnológico de Monterrey.', tail: '' },
+    { lead: 'Ho imparato a gestire un’azienda dall’interno in', key: 'SUUT.', tail: '' },
+    { lead: 'E la leadership collaborativa come vicepresidente di un capitolo universitario di', key: 'COPARMEX.', tail: '' },
+    { lead: 'Oggi costruisco prodotti propri come', key: 'Orbit Nexus', tail: 'e progetti per clienti di settori diversi.' },
+  ],
     evolution: 'Evoluzione imprenditoriale',
   },
   method: {
@@ -166,6 +187,7 @@ const it: Dictionary = {
       inDevelopment: 'In sviluppo',
       visualAlt: 'Composizione astratta provvisoria del progetto',
     },
+    views: { grid: 'Mosaico', index: 'Indice' },
     caseTitle: 'Caso di studio',
   },
   value: {
@@ -237,6 +259,7 @@ const it: Dictionary = {
     navigate: 'Navigazione',
     connect: 'Contatti',
     rights: 'Tutti i diritti riservati.',
+    thanks: 'Grazie per aver seguito questa storia.',
     crafted: 'Progettato e sviluppato con intenzione.',
   },
 };

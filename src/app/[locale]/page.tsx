@@ -13,6 +13,7 @@ import { Philosophy } from '@/components/sections/Philosophy';
 import { AIConnection } from '@/components/sections/AIConnection';
 import { Contact } from '@/components/sections/Contact';
 import { Marquee } from '@/components/ui/Marquee';
+import { Now } from '@/components/sections/Now';
 
 /**
  * Narrativa de la página (coincide con la navegación):
@@ -30,6 +31,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       <section id="perfil" aria-label={t.nav.profile}>
         <Profile t={t} />
         <Disciplines t={t} />
+        <Now t={t} />
       </section>
       <Marquee items={t.hero.disciplines.concat(['MAKE IT UNSTOPPABLE.'])} />
       <section id="trayectoria" aria-label={t.nav.journey}>

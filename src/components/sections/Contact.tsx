@@ -41,7 +41,7 @@ export function Contact({ t }: { t: Dictionary }) {
     <div className="relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(0deg,rgb(140_32_174/0.16),rgb(202_18_97/0.06)_45%,transparent)]" />
       <div className="container-x section-y relative">
-        <Eyebrow index="10">{t.contact.eyebrow}</Eyebrow>
+        <Eyebrow index="11">{t.contact.eyebrow}</Eyebrow>
         <h2 className="display mt-8 max-w-[14ch] text-[clamp(3rem,9vw,9rem)]">
           <SplitText text={t.contact.title} />
         </h2>

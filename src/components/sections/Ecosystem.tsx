@@ -42,7 +42,7 @@ export function Ecosystem({ t }: { t: Dictionary }) {
     <div className="container-x section-y relative">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <Eyebrow index="05">{t.ecosystem.eyebrow}</Eyebrow>
+          <Eyebrow index="06">{t.ecosystem.eyebrow}</Eyebrow>
           <h2 className="display mt-8 text-[clamp(2.8rem,6.4vw,6rem)]">
             <SplitText text={t.ecosystem.title} />
           </h2>

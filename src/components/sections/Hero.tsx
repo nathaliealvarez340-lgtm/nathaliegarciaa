@@ -40,7 +40,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
         {/* Fila editorial superior */}
         <motion.div {...fade(0.1)} className="label flex items-center justify-between gap-6 border-t border-line pt-4 text-mute">
           <span>{t.hero.kicker}</span>
-          <span className="hidden md:inline">{t.hero.edition}</span>
+          <span className="hidden md:inline">§00 — {t.hero.edition}</span>
           <span className="hidden items-center gap-2 sm:flex">
             <span aria-hidden="true" className="animate-pulse-dot h-1.5 w-1.5 bg-magenta" />
             {t.hero.location} · <LiveClock />

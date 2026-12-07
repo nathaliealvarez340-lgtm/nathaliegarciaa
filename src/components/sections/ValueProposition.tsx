@@ -16,7 +16,7 @@ export function ValueProposition({ t }: { t: Dictionary }) {
 
   return (
     <div className="container-x section-y relative">
-      <Eyebrow index="07">{t.value.eyebrow}</Eyebrow>
+      <Eyebrow index="08">{t.value.eyebrow}</Eyebrow>
       <h2 className="mt-8 font-sans text-[clamp(1rem,1.4vw,1.15rem)] font-medium uppercase tracking-[0.2em] text-rose">{t.value.title}</h2>
 
       <div ref={ref} className="mt-10">

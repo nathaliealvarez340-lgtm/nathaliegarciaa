@@ -79,7 +79,7 @@ export function AIConnection({ t }: { t: Dictionary }) {
       <div className="container-x section-y relative">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <Eyebrow index="09">{t.ai.eyebrow}</Eyebrow>
+            <Eyebrow index="10">{t.ai.eyebrow}</Eyebrow>
             <h2 className="mt-8 font-sans text-[clamp(2rem,5.6vw,5.6rem)] font-semibold uppercase leading-[0.9] tracking-[-0.05em]">
               <span className="block">Human intelligence</span>
               <span className="block font-serif text-[0.9em] font-normal normal-case italic tracking-[-0.02em] text-rose">×</span>

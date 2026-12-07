@@ -10,6 +10,7 @@ import { journey } from '@/content/journey';
 import { SplitText } from '@/components/motion/SplitText';
 import { Reveal } from '@/components/motion/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Story } from './Story';
 
 export function Journey({ locale, t }: { locale: Locale; t: Dictionary }) {
   const listRef = useRef<HTMLOListElement>(null);
@@ -18,14 +19,23 @@ export function Journey({ locale, t }: { locale: Locale; t: Dictionary }) {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   return (
-    <div className="container-x section-y grid gap-16 lg:grid-cols-12 lg:gap-8">
-      <div className="lg:col-span-5">
-        <div className="lg:sticky lg:top-32">
-          <Eyebrow index="03">{t.journey.eyebrow}</Eyebrow>
-          <h2 className="display mt-8 text-[clamp(2.8rem,6.4vw,6rem)]">
+    <div className="container-x section-y">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <Eyebrow index="04">{t.journey.eyebrow}</Eyebrow>
+          <h2 className="mt-8 font-sans text-[clamp(1rem,1.4vw,1.15rem)] font-medium uppercase tracking-[0.2em] text-rose">
             <SplitText text={t.journey.title} />
           </h2>
-          <Reveal className="mt-8 max-w-sm text-mute">
+        </div>
+      </div>
+      <div className="mt-12">
+        <Story t={t} />
+      </div>
+
+      <div className="mt-28 grid gap-16 border-t border-line pt-16 lg:grid-cols-12 lg:gap-8">
+      <div className="lg:col-span-5">
+        <div className="lg:sticky lg:top-32">
+          <Reveal className="max-w-sm text-mute">
             <p className="leading-relaxed">{t.journey.intro}</p>
           </Reveal>
           <ul className="label mt-10 hidden flex-wrap gap-x-6 gap-y-3 text-mute lg:flex">
@@ -104,6 +114,7 @@ export function Journey({ locale, t }: { locale: Locale; t: Dictionary }) {
           </li>
         ))}
       </ol>
+      </div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ export function Philosophy({ t }: { t: Dictionary }) {
   return (
     <div className="relative border-y border-line bg-graphite">
       <div className="container-x section-y">
-        <Eyebrow index="08">{p.eyebrow}</Eyebrow>
+        <Eyebrow index="09">{p.eyebrow}</Eyebrow>
 
         {/* Misión */}
         <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-end">
