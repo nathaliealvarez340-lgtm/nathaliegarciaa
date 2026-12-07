@@ -1,6 +1,4 @@
-'use client';
-
-import type { ReactNode, PointerEvent } from 'react';
+import type { ReactNode } from 'react';
 
 type Props = {
   href: string;
@@ -13,31 +11,25 @@ type Props = {
 };
 
 /**
- * Botón con microinteracción: iluminación que sigue al cursor, icono que se desplaza
- * y relleno que se revela con una máscara.
+ * Botón sobrio: el relleno granate sube con una máscara y el icono se sustituye
+ * por una copia que entra desde la izquierda. Sin brillos ni sombras de color.
  */
 export function LightButton({ href, children, icon, variant = 'ghost', external, className = '', newTabLabel }: Props) {
-  const onMove = (e: PointerEvent<HTMLAnchorElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`);
-  };
-
   const styles =
     variant === 'primary'
-      ? 'bg-paper text-ink hover:text-paper'
-      : 'border border-line-strong text-paper hover:border-rose/60 bg-paper/[0.02]';
+      ? 'bg-mineral text-ink hover:text-mineral focus-visible:text-mineral'
+      : 'border border-line-strong text-mineral hover:border-mineral/60';
 
   return (
     <a
       href={href}
-      onPointerMove={onMove}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={`btn-light group inline-flex h-12 items-center gap-3 rounded-sm px-5 text-sm font-medium tracking-tight transition-[color,border-color] duration-500 ${styles} ${className}`}
+      className={`group relative isolate inline-flex h-12 items-center gap-3 overflow-hidden rounded-xs px-5 text-[0.9375rem] font-medium transition-[color,border-color] duration-500 ease-[var(--ease-expo)] ${styles} ${className}`}
     >
       {variant === 'primary' && (
         <span
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[image:var(--grad-brand)] [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-600 ease-[var(--ease-expo)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)]"
+          className="absolute inset-0 -z-10 bg-garnet [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-500 ease-[var(--ease-expo)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)]"
         />
       )}
       <span>{children}</span>

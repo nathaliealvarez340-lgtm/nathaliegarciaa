@@ -23,18 +23,18 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background: 'linear-gradient(160deg, #050505 0%, #0d0512 55%, #2a0820 100%)',
-          color: '#F5F5F5',
+          background: '#070708',
+          color: '#ECEAE4',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 22, letterSpacing: 6, color: '#A1A1AA' }}>BUSINESS × TECHNOLOGY × CREATIVITY</div>
+        <div style={{ display: 'flex', fontSize: 22, letterSpacing: 6, color: '#A9ACB3' }}>BUSINESS. TECHNOLOGY. CREATIVITY.</div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: -6, lineHeight: 0.9 }}>NATHALIE</div>
           <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: -6, lineHeight: 0.9 }}>GARCIA A.</div>
-          <div style={{ display: 'flex', marginTop: 36, height: 3, width: 420, background: 'linear-gradient(90deg, #8C20AE, #CA1261, #D14385)' }} />
+          <div style={{ display: 'flex', marginTop: 36, height: 3, width: 96, background: '#B0234F' }} />
           <div style={{ marginTop: 28, fontSize: 40, letterSpacing: 8 }}>MAKE IT UNSTOPPABLE.</div>
         </div>
-        <div style={{ display: 'flex', fontSize: 26, color: '#A1A1AA' }}>{t.hero.disciplines.join(' ')}</div>
+        <div style={{ display: 'flex', fontSize: 26, color: '#A9ACB3' }}>{t.hero.founder} · {t.hero.location}</div>
       </div>
     ),
     size,

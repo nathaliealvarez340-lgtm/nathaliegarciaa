@@ -18,7 +18,7 @@ export type ProjectType = 'client' | 'own' | 'professional' | 'academic' | 'inst
 /** Variante de la composición abstracta provisional. */
 export type VisualVariant =
   | 'grid'
-  | 'waves'
+  | 'rhythm'
   | 'bars'
   | 'orbit-lines'
   | 'type'
@@ -295,7 +295,7 @@ const catalog: Project[] = [
     name: 'BET',
     type: 'client',
     size: 'md',
-    visual: 'waves',
+    visual: 'rhythm',
     category: {
       es: 'Tecnología y sector médico',
       en: 'Technology and healthcare',

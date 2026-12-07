@@ -1,7 +1,7 @@
 # Nathalie Garcia A. — MAKE IT UNSTOPPABLE.
 
 Sitio de identidad profesional de Nathalie Garcia A.
-Concepto: **EXECUTIVE EDITORIAL × DIGITAL LUXURY × INTELLIGENT MOTION**.
+Dirección de arte: **monografía ejecutiva sobre negro profundo**. Paleta corta (negro, carbón, grafito, platino, blanco mineral y granate como único acento; borgoña y ciruela solo como superficies), una familia tipográfica con eje de anchura y una mono para metadatos. **No se usan cursivas** (lo verifica `tests/style.test.ts`).
 
 ## Stack
 
@@ -10,9 +10,9 @@ Concepto: **EXECUTIVE EDITORIAL × DIGITAL LUXURY × INTELLIGENT MOTION**.
 | Framework | Next.js 16 (App Router, páginas estáticas por idioma) |
 | UI | React 19 + TypeScript |
 | Estilos | Tailwind CSS 4 con tokens en `src/app/globals.css` |
-| Movimiento | Motion (`motion/react`) + Lenis (smooth scroll) + canvas 2D ligero en el hero |
+| Movimiento | Motion (`motion/react`: layout animations, AnimatePresence, layoutId, useScroll/useTransform/useSpring) + GSAP ScrollTrigger (solo para fijar la trayectoria horizontal) + Lenis (smooth scroll) |
 | Iconos | Lucide (LinkedIn, WhatsApp y Linktree dibujados en `BrandIcons.tsx` con el mismo trazo; Lucide no incluye marcas) |
-| Tipografía | Space Grotesk + Instrument Serif (`next/font`, autoalojadas en el build) |
+| Tipografía | Archivo (variable, con eje de anchura) + IBM Plex Mono (`next/font`, autoalojadas en el build, solo estilo normal) |
 | i18n | Rutas `/es` (predeterminado), `/en`, `/it` + `src/proxy.ts`, preferencia guardada en la cookie `NEXT_LOCALE` |
 
 Sin base de datos ni backend: no hay una necesidad funcional para ellos.
@@ -42,10 +42,11 @@ src/
 ├─ lib/                          # site.ts (contacto, documentos, foto), seo.ts, time.ts
 └─ components/
    ├─ nav/        # navegación flotante con botones expandibles, selector de idioma, sección activa
-   ├─ sections/   # Hero, Profile, Disciplines, Journey, Method, Ecosystem, Projects, ValueProposition, Philosophy, AIConnection, Contact, Footer
+   ├─ sections/   # Hero, Profile, Disciplines, Method, Ecosystem, Projects (+ CasePreview), ValueProposition, Philosophy, AIConnection, Contact, Footer
+   ├─ trajectory/ # Trajectory (pin + scrub horizontal con GSAP; carril táctil en móvil) y Chapters (una composición por capítulo)
    ├─ case/       # visual y transición entre proyectos
-   ├─ motion/     # SplitText (text reveal), Reveal (máscaras), SmoothScroll, MotionProvider
-   ├─ visuals/    # LightField (líneas de luz), ProjectVisual (composiciones provisionales)
+   ├─ motion/     # Lines y SplitText (text reveal), Reveal (máscaras), SmoothScroll, MotionProvider
+   ├─ visuals/    # ProjectVisual (composiciones provisionales hasta tener imágenes reales)
    └─ ui/
 tests/            # pruebas unitarias (Vitest)
 scripts/smoke.cjs # prueba de navegador (Playwright)

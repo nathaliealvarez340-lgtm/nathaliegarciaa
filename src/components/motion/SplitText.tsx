@@ -27,10 +27,9 @@ export function SplitText({ text, by = 'words', className, wordClassName, delay 
   let index = 0;
 
   const variants = {
-    hidden: { y: '110%', rotate: 4 },
+    hidden: { y: '110%' },
     show: (i: number) => ({
       y: '0%',
-      rotate: 0,
       transition: { duration: 1.15, delay: delay + i * step, ease: [0.16, 1, 0.3, 1] as const },
     }),
   };

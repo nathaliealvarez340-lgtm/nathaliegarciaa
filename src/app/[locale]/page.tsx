@@ -4,7 +4,7 @@ import { getDictionary } from '@/i18n/dictionaries';
 import { Hero } from '@/components/sections/Hero';
 import { Profile } from '@/components/sections/Profile';
 import { Disciplines } from '@/components/sections/Disciplines';
-import { Journey } from '@/components/sections/Journey';
+import { Trajectory } from '@/components/trajectory/Trajectory';
 import { Method } from '@/components/sections/Method';
 import { Ecosystem } from '@/components/sections/Ecosystem';
 import { Projects } from '@/components/sections/Projects';
@@ -12,12 +12,11 @@ import { ValueProposition } from '@/components/sections/ValueProposition';
 import { Philosophy } from '@/components/sections/Philosophy';
 import { AIConnection } from '@/components/sections/AIConnection';
 import { Contact } from '@/components/sections/Contact';
-import { Marquee } from '@/components/ui/Marquee';
 
 /**
- * Narrativa de la página (coincide con la navegación):
- * Inicio → Perfil (quién soy + disciplinas) → Trayectoria → Competencias (metodología + ecosistema)
- * → Proyectos → Filosofía (propuesta de valor, misión/visión/principios, IA) → Contacto.
+ * Narrativa (coincide con la navegación):
+ * Inicio → Perfil (quién soy + disciplinas) → Trayectoria (scroll horizontal, 6 capítulos)
+ * → Competencias (metodología + ecosistema) → Proyectos → Filosofía (valor, misión/visión, IA) → Contacto.
  */
 export default async function Home({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params;
@@ -31,9 +30,8 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <Profile t={t} />
         <Disciplines t={t} />
       </section>
-      <Marquee items={t.hero.disciplines.concat(['MAKE IT UNSTOPPABLE.'])} />
-      <section id="trayectoria" aria-label={t.nav.journey}>
-        <Journey locale={locale} t={t} />
+      <section id="trayectoria" aria-label={t.nav.journey} className="border-t border-line">
+        <Trajectory locale={locale} t={t} />
       </section>
       <section id="competencias" aria-label={t.nav.skills} className="border-t border-line">
         <Method t={t} />
@@ -47,7 +45,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <Philosophy t={t} />
         <AIConnection t={t} />
       </section>
-      <section id="contacto" aria-label={t.nav.contact} className="border-t border-line">
+      <section id="contacto" aria-label={t.nav.contact}>
         <Contact t={t} />
       </section>
     </>

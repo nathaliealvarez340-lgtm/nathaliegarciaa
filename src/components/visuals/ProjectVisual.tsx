@@ -1,215 +1,195 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import type { Project } from '@/content/projects';
 
 /**
  * Visual de proyecto. Si existe `media.cover` muestra la imagen real;
- * si no, una composición abstracta provisional (no simula evidencia del proyecto).
+ * si no, una composición provisional (arquitectónica, sin simular capturas ni evidencia del proyecto).
+ * Todas usan la misma paleta corta: negro, grafito, borgoña/ciruela y granate como acento.
  */
 export function ProjectVisual({
   project,
   alt,
   priority = false,
-  sizes = '(min-width: 1024px) 50vw, 100vw',
-  large = false,
+  sizes = '(min-width: 1024px) 60vw, 100vw',
 }: {
   project: Project;
   alt: string;
   priority?: boolean;
   sizes?: string;
-  large?: boolean;
 }) {
   if (project.media?.cover) {
     return <Image src={project.media.cover} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" />;
   }
 
-  const initials = project.name
-    .split(/[\s-]+/)
-    .map((w) => w[0])
-    .join('')
-    .slice(0, 3)
-    .toUpperCase();
-
   return (
-    <div role="img" aria-label={alt} className="absolute inset-0 overflow-hidden bg-graphite">
-      <Composition variant={project.visual} />
-      <div className="scanlines absolute inset-0 opacity-40" />
-      <span
-        aria-hidden="true"
-        className={`absolute bottom-[-0.12em] right-[0.06em] font-sans font-semibold leading-none tracking-[-0.06em] text-paper/[0.08] ${
-          large ? 'text-[clamp(8rem,22vw,22rem)]' : 'text-[clamp(6rem,12vw,11rem)]'
-        }`}
-      >
-        {initials}
+    <div role="img" aria-label={alt} className="absolute inset-0 overflow-hidden bg-carbon">
+      <Composition variant={project.visual} name={project.name} />
+      <span aria-hidden="true" className="label absolute left-[5%] top-[6%] text-mineral/55">
+        {project.name}
       </span>
     </div>
   );
 }
 
-function Composition({ variant }: { variant: Project['visual'] }) {
+const L = 'rgb(236 234 228 / 0.16)';
+const L2 = 'rgb(236 234 228 / 0.4)';
+const G = '#b0234f';
+
+function Composition({ variant, name }: { variant: Project['visual']; name: string }) {
   switch (variant) {
     case 'grid':
+      // Retícula de planos industriales con un módulo destacado.
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(140deg,#140a1c_0%,#050505_55%,#1a0510_100%)]" />
-          <div className="grid-lines absolute inset-0 bg-[size:56px_56px] opacity-70 [mask-image:linear-gradient(120deg,#000,transparent_80%)]" />
-          <div className="absolute left-[12%] top-[18%] h-[46%] w-[38%] border border-rose/50 bg-[linear-gradient(160deg,rgb(202_18_97/0.25),transparent)]" />
-          <div className="absolute left-[30%] top-[34%] h-[40%] w-[46%] border border-paper/15 bg-ink/40 backdrop-blur-sm" />
-          <div className="absolute inset-x-0 top-[62%] h-px bg-[linear-gradient(90deg,transparent,#ca1261,transparent)]" />
-        </>
-      );
-    case 'waves':
-      return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#0c0611,#050505)]" />
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="wv" x1="0" x2="1">
-                <stop offset="0" stopColor="#8c20ae" stopOpacity="0" />
-                <stop offset="0.5" stopColor="#d14385" />
-                <stop offset="1" stopColor="#8c20ae" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            {Array.from({ length: 14 }).map((_, i) => (
-              <path
-                key={i}
-                d={`M0 ${150 + i * 4} C 100 ${90 + i * 6}, 200 ${210 - i * 3}, 400 ${140 + i * 5}`}
-                fill="none"
-                stroke="url(#wv)"
-                strokeWidth="0.8"
-                opacity={0.2 + (i % 4) * 0.15}
-              />
-            ))}
-          </svg>
-        </>
-      );
-    case 'bars':
-      return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(200deg,#18061a,#050505_60%)]" />
-          <div className="absolute inset-x-[10%] bottom-[16%] top-[22%] flex items-end gap-[3%]">
-            {[38, 62, 48, 84, 56, 92, 70, 100].map((h, i) => (
-              <span
-                key={i}
-                className="flex-1 bg-[linear-gradient(0deg,rgb(140_32_174/0.15),rgb(209_67_133/0.75))]"
-                style={{ height: `${h}%`, opacity: 0.35 + i * 0.08 }}
-              />
-            ))}
-          </div>
-          <div className="absolute inset-x-[10%] bottom-[16%] h-px bg-paper/30" />
-        </>
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#0e0e10" />
+          {Array.from({ length: 21 }).map((_, i) => (
+            <line key={`v${i}`} x1={i * 20} x2={i * 20} y1="0" y2="250" stroke={L} strokeWidth="0.5" />
+          ))}
+          {Array.from({ length: 13 }).map((_, i) => (
+            <line key={`h${i}`} y1={i * 20} y2={i * 20} x1="0" x2="400" stroke={L} strokeWidth="0.5" />
+          ))}
+          <rect x="60" y="60" width="120" height="100" fill="none" stroke={L2} />
+          <rect x="200" y="60" width="140" height="60" fill="#18181b" stroke={L2} />
+          <rect x="200" y="140" width="60" height="60" fill={G} />
+          <rect x="280" y="140" width="60" height="60" fill="none" stroke={L2} />
+          <line x1="60" y1="200" x2="180" y2="200" stroke={L2} strokeDasharray="2 4" />
+        </svg>
       );
     case 'orbit-lines':
-      // Trayectorias lineales en rombo (trazos finos), sin esferas ni rellenos.
+      // Sistema: cuadros concéntricos girados (trazos rectos, sin esferas).
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,#120818,#050505_60%)]" />
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="ob" x1="0" x2="1">
-                <stop offset="0" stopColor="#8c20ae" />
-                <stop offset="1" stopColor="#d14385" />
-              </linearGradient>
-            </defs>
-            <g transform="translate(220 150) scale(1 0.34)">
-              {[0, 1, 2, 3, 4].map((i) => {
-                const r = 60 + i * 30;
-                return (
-                  <rect
-                    key={i}
-                    x={-r}
-                    y={-r}
-                    width={r * 2}
-                    height={r * 2}
-                    fill="none"
-                    stroke="url(#ob)"
-                    strokeWidth="2"
-                    vectorEffect="non-scaling-stroke"
-                    opacity={0.8 - i * 0.13}
-                    transform={`rotate(${45 + i * 5})`}
-                  />
-                );
-              })}
-            </g>
-            <line x1="0" y1="150" x2="400" y2="150" stroke="rgb(245 245 245 / 0.15)" />
-          </svg>
-        </>
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#211320" />
+          <g transform="translate(250 125)">
+            {[0, 1, 2, 3, 4, 5].map((i) => {
+              const r = 24 + i * 22;
+              return <rect key={i} x={-r} y={-r} width={r * 2} height={r * 2} fill="none" stroke={i === 2 ? G : L2} strokeWidth={i === 2 ? 1.6 : 0.8} transform={`rotate(${i * 9})`} />;
+            })}
+          </g>
+          <line x1="0" y1="125" x2="400" y2="125" stroke={L} />
+        </svg>
       );
-    case 'type':
+    case 'bars':
+      // Recinto de eventos: escenario enmarcado y filas de aforo en perspectiva.
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(120deg,#1a0612,#050505_55%,#10061a)]" />
-          <span className="absolute left-[8%] top-[8%] font-serif text-[clamp(4rem,9vw,8rem)] italic leading-none text-paper/80">Aa</span>
-          <span className="absolute left-[8%] right-[8%] top-[52%] h-px bg-paper/20" />
-          <span className="absolute left-[8%] right-[30%] top-[58%] h-px bg-[linear-gradient(90deg,#ca1261,transparent)]" />
-          <span className="label absolute left-[8%] top-[64%] text-mute">Editorial · Identity</span>
-        </>
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#3a0c1d" />
+          <rect x="110" y="40" width="180" height="70" fill="#070708" stroke={L2} />
+          <line x1="110" y1="110" x2="290" y2="110" stroke="#e0628c" strokeWidth="2" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+            const y = 128 + i * (10 + i * 2);
+            const w = 200 + i * 34;
+            return <line key={i} x1={200 - w / 2} x2={200 + w / 2} y1={y} y2={y} stroke={i === 3 ? '#eceae4' : L2} strokeWidth={i === 3 ? 1.4 : 0.8} />;
+          })}
+        </svg>
       );
     case 'scan':
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#07060d,#120717)]" />
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgb(245_245_245/0.06)_0_1px,transparent_1px_24px)]" />
-          <div className="absolute inset-y-0 left-[56%] w-px bg-[linear-gradient(180deg,transparent,#d14385,transparent)] shadow-[0_0_18px_#ca1261]" />
-          <div className="absolute left-[14%] top-[24%] h-[18%] w-[30%] border border-paper/20" />
-          <div className="absolute left-[24%] top-[48%] h-[22%] w-[44%] border border-rose/40" />
-        </>
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#070708" />
+          {Array.from({ length: 40 }).map((_, i) => (
+            <line key={i} x1={i * 10} x2={i * 10} y1="0" y2="250" stroke={L} strokeWidth="0.5" />
+          ))}
+          <rect x="70" y="60" width="130" height="50" fill="none" stroke={L2} />
+          <rect x="120" y="130" width="190" height="70" fill="none" stroke={G} />
+          <line x1="232" x2="232" y1="0" y2="250" stroke="#e0628c" strokeWidth="1.2" />
+        </svg>
       );
-    case 'steps':
+    case 'diagonal':
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,#0e0e10,#050505)]" />
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 250 H80 V210 H160 V165 H240 V120 H320 V70 H400" fill="none" stroke="#d14385" strokeWidth="1.4" />
-            <path d="M0 270 H80 V235 H160 V195 H240 V160 H320 V120 H400" fill="none" stroke="rgb(245 245 245 / 0.25)" strokeWidth="1" />
-            {[80, 160, 240, 320].map((x) => (
-              <line key={x} x1={x} x2={x} y1="0" y2="300" stroke="rgb(245 245 245 / 0.06)" />
-            ))}
-          </svg>
-        </>
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#18181b" />
+          {Array.from({ length: 30 }).map((_, i) => (
+            <line key={i} x1={i * 22 - 250} y1="250" x2={i * 22} y2="0" stroke={L} strokeWidth="0.6" />
+          ))}
+          <path d="M0 250 L250 0 H400 V250 Z" fill="#070708" opacity="0.6" />
+          <line x1="0" y1="250" x2="250" y2="0" stroke={G} strokeWidth="2" />
+        </svg>
+      );
+    case 'rhythm':
+      // Pulso de entrenamiento: barras finas con espaciado variable.
+      return (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#0e0e10" />
+          {[6, 10, 4, 14, 6, 22, 8, 12, 4, 18, 6, 10, 26, 6, 12].reduce<{ x: number; els: ReactNode[] }>(
+            (acc, gap, i) => {
+              const x = acc.x + gap;
+              acc.els.push(<rect key={i} x={x} y={i % 5 === 2 ? 50 : 80} width={i % 5 === 2 ? 4 : 2} height={i % 5 === 2 ? 150 : 90} fill={i % 5 === 2 ? G : L2} />);
+              acc.x = x + 14;
+              return acc;
+            },
+            { x: 40, els: [] },
+          ).els}
+        </svg>
+      );
+    case 'type':
+      return (
+        <div className="absolute inset-0 bg-graphite">
+          <span className="wide absolute bottom-[8%] left-[5%] text-[clamp(4rem,9vw,8rem)] font-semibold leading-none tracking-[-0.04em] text-mineral">Aa</span>
+          <span className="absolute inset-x-[5%] top-[46%] h-px bg-mineral/20" />
+          <span className="absolute left-[5%] top-[46%] h-[3px] w-[22%] bg-garnet" />
+        </div>
       );
     case 'horizon':
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#050505_0%,#1a0718_55%,#8c20ae_100%)] opacity-90" />
-          <div className="absolute inset-x-0 top-[58%] h-px bg-[linear-gradient(90deg,transparent,#f5f5f5,transparent)] opacity-70" />
-          <div className="absolute inset-x-0 top-[58%] bottom-0 bg-[repeating-linear-gradient(0deg,rgb(5_5_5/0.5)_0_2px,transparent_2px_10px)]" />
-        </>
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="hz" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#070708" />
+              <stop offset="1" stopColor="#3a0c1d" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="250" fill="url(#hz)" />
+          <line x1="0" y1="150" x2="400" y2="150" stroke="#eceae4" strokeWidth="0.8" opacity="0.7" />
+          {Array.from({ length: 9 }).map((_, i) => (
+            <line key={i} x1="200" y1="150" x2={-200 + i * 100} y2="250" stroke={L} />
+          ))}
+        </svg>
+      );
+    case 'monogram': {
+      const initials = name
+        .split(/\s+/)
+        .map((w) => w[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+      return (
+        <div className="absolute inset-0 bg-burgundy">
+          <div className="absolute left-[8%] top-[18%] grid aspect-square h-[56%] place-items-center border border-mineral/35">
+            <span className="wide text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-none text-mineral">{initials}</span>
+          </div>
+          <div className="absolute bottom-[12%] left-[8%] flex gap-1.5">
+            {['#070708', '#18181b', '#a9acb3', '#eceae4', '#b0234f'].map((c) => (
+              <span key={c} className="h-3 w-7 border border-mineral/15" style={{ background: c }} />
+            ))}
+          </div>
+        </div>
+      );
+    }
+    case 'steps':
+      return (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#0e0e10" />
+          {[80, 160, 240, 320].map((x) => (
+            <line key={x} x1={x} x2={x} y1="0" y2="250" stroke={L} />
+          ))}
+          <path d="M0 210 H80 V175 H160 V140 H240 V105 H320 V60 H400" fill="none" stroke="#eceae4" strokeWidth="1.2" />
+          <path d="M0 230 H80 V200 H160 V170 H240 V140 H320 V105 H400" fill="none" stroke={G} strokeWidth="1.2" />
+        </svg>
       );
     case 'frame':
+    default:
       return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(140deg,#121212,#050505)]" />
+        <div className="absolute inset-0 bg-plum">
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className="absolute border border-paper/15"
-              style={{ inset: `${10 + i * 9}% ${8 + i * 7}%`, borderColor: i === 1 ? 'rgb(209 67 133 / 0.6)' : undefined }}
+              className="absolute border"
+              style={{ inset: `${12 + i * 9}% ${10 + i * 8}%`, borderColor: i === 1 ? G : 'rgb(236 234 228 / 0.22)' }}
             />
           ))}
-        </>
-      );
-    case 'monogram':
-      return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(120deg,#2a0b26,#050505_60%)]" />
-          <div className="absolute left-[10%] top-[12%] grid h-[52%] aspect-square place-items-center border border-paper/25">
-            <span className="font-serif text-[clamp(3rem,7vw,6rem)] italic leading-none text-paper/85">M</span>
-          </div>
-          <div className="absolute left-[10%] top-[70%] flex gap-2">
-            {['#8c20ae', '#ca1261', '#d14385', '#f5f5f5', '#111111'].map((c) => (
-              <span key={c} className="h-4 w-8 border border-paper/10" style={{ background: c }} />
-            ))}
-          </div>
-        </>
-      );
-    case 'diagonal':
-    default:
-      return (
-        <>
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,#8c20ae_0%,#3a0a2a_28%,#050505_60%)] opacity-80" />
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgb(245_245_245/0.07)_0_1px,transparent_1px_22px)]" />
-          <div className="absolute -left-[10%] top-[60%] h-px w-[130%] -rotate-[24deg] bg-[linear-gradient(90deg,transparent,#d14385,transparent)]" />
-        </>
+        </div>
       );
   }
 }

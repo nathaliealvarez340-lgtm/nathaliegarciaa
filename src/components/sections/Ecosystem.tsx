@@ -1,136 +1,123 @@
 'use client';
 
 import { useState } from 'react';
-import {motion} from 'motion/react';
-import { useReducedMotion } from '@/lib/useReducedMotion';
-import { BarChart3, BrainCircuit, Code2, GraduationCap, Palette, Server, type LucideIcon } from 'lucide-react';
+import { LayoutGroup, motion } from 'motion/react';
 import type { Dictionary } from '@/i18n/types';
-import { ecosystem, type GroupKey, type ToolStatus } from '@/content/ecosystem';
-import { SplitText } from '@/components/motion/SplitText';
-import { Reveal } from '@/components/motion/Reveal';
+import { ecosystem, type Tool, type ToolStatus } from '@/content/ecosystem';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Lines } from '@/components/motion/Lines';
 
 type Filter = 'all' | ToolStatus;
+const filters: Filter[] = ['all', 'applied', 'learning'];
 
-const icons: Record<GroupKey, LucideIcon> = {
-  business: BarChart3,
-  development: Code2,
-  ai: BrainCircuit,
-  infrastructure: Server,
-  design: Palette,
-  learning: GraduationCap,
-};
-
-// Composición modular asimétrica (12 columnas en escritorio).
-const layout: Record<GroupKey, string> = {
-  development: 'lg:col-span-7',
-  ai: 'lg:col-span-5',
-  design: 'lg:col-span-5',
-  business: 'lg:col-span-4',
-  infrastructure: 'lg:col-span-3',
-  learning: 'lg:col-span-12',
-};
-const orderKeys: GroupKey[] = ['development', 'ai', 'design', 'business', 'infrastructure', 'learning'];
-
+/**
+ * Ecosistema como índice editorial (no un panel de control): cada grupo es una línea de texto
+ * a gran tamaño. El filtro usa un indicador compartido (layoutId) y atenúa lo que no corresponde,
+ * de modo que la distinción "en proyectos / en formación" siempre es visible.
+ */
 export function Ecosystem({ t }: { t: Dictionary }) {
   const [filter, setFilter] = useState<Filter>('all');
-  const [hovered, setHovered] = useState<GroupKey | null>(null);
   const reduce = useReducedMotion();
-  const groups = orderKeys.map((k) => ecosystem.find((g) => g.key === k)!);
+  const e = t.ecosystem;
+  const name = (tool: Tool) => (tool.i18nKey ? e.tools[tool.i18nKey] : tool.name);
+  const visible = (tool: Tool) => filter === 'all' || tool.status === filter;
+  const total = ecosystem.reduce((n, g) => n + g.tools.filter(visible).length, 0);
 
   return (
-    <div className="container-x section-y relative">
-      <div className="grid gap-10 lg:grid-cols-12">
+    <div className="container-x section-y border-t border-line">
+      <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <Eyebrow index="05">{t.ecosystem.eyebrow}</Eyebrow>
-          <h2 className="display mt-8 text-[clamp(2.8rem,6.4vw,6rem)]">
-            <SplitText text={t.ecosystem.title} />
+          <Eyebrow index="05">{e.eyebrow}</Eyebrow>
+          <h2 className="headline mt-6">
+            <Lines text={e.title} />
           </h2>
         </div>
-        <div className="self-end lg:col-span-5 lg:col-start-8">
-          <Reveal>
-            <p className="leading-relaxed text-mute">{t.ecosystem.intro}</p>
-          </Reveal>
-          <div role="group" aria-label={t.ecosystem.eyebrow} className="mt-8 inline-flex rounded-xs border border-line p-1">
-            {(['all', 'applied', 'learning'] as Filter[]).map((f) => (
+        <p className="self-end leading-relaxed text-platinum lg:col-span-5 lg:col-start-8">{e.intro}</p>
+      </div>
+
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-line-strong pb-4">
+        <LayoutGroup id="eco-filter">
+          <div role="group" aria-label={e.eyebrow} className="flex gap-1">
+            {filters.map((f) => (
               <button
                 key={f}
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                className={`h-9 rounded-xs px-4 text-sm transition-colors ${filter === f ? 'bg-paper text-ink' : 'text-mute hover:text-paper'}`}
+                className={`relative h-10 px-4 text-sm transition-colors duration-300 ${filter === f ? 'text-ink' : 'text-platinum hover:text-mineral'}`}
               >
-                {t.ecosystem.filters[f]}
+                {filter === f && (
+                  <motion.span layoutId="eco-pill" transition={{ duration: reduce ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-0 rounded-xs bg-mineral" />
+                )}
+                <span className="relative">{e.filters[f]}</span>
               </button>
             ))}
           </div>
-        </div>
+        </LayoutGroup>
+        <p className="label tabular-nums text-platinum" aria-live="polite">
+          <span className="text-mineral">{String(total).padStart(2, '0')}</span> · {e.filters[filter]}
+        </p>
       </div>
 
-      <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
-        {groups.map((g, gi) => {
-          const Icon = icons[g.key];
-          const isLearning = g.key === 'learning';
-          const dim = hovered !== null && hovered !== g.key;
+      <div>
+        {ecosystem.map((g, gi) => {
+          const any = g.tools.some(visible);
           return (
-            <motion.section
+            <motion.div
               key={g.key}
-              aria-labelledby={`eco-${g.key}`}
-              initial={reduce ? false : { opacity: 0, y: 30 }}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-              transition={{ duration: 0.9, delay: gi * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              onMouseEnter={() => setHovered(g.key)}
-              onMouseLeave={() => setHovered(null)}
-              className={`group relative overflow-hidden rounded-xs border p-6 transition-[opacity,border-color] duration-500 sm:p-7 ${layout[g.key]} ${
-                isLearning ? 'border-dashed border-line-strong bg-transparent sm:col-span-2' : 'border-line bg-graphite hover:border-line-strong'
-              } ${dim ? 'opacity-50' : 'opacity-100'}`}
+              viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+              transition={{ duration: 0.9, delay: gi * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className={`group grid gap-3 border-b border-line py-6 transition-opacity duration-500 lg:grid-cols-12 lg:gap-6 ${any ? '' : 'opacity-40'}`}
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[image:var(--grad-brand)] transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-x-100"
-              />
-              <header className="flex items-center justify-between gap-4">
-                <h3 id={`eco-${g.key}`} className="flex items-center gap-3 text-sm font-medium">
-                  <Icon size={18} strokeWidth={1.5} aria-hidden="true" className="text-rose" />
-                  {t.ecosystem.groups[g.key]}
-                </h3>
-                <span className="label text-mute">
-                  {String(gi + 1).padStart(2, '0')} · {String(g.tools.length).padStart(2, '0')}
-                </span>
-              </header>
-              <ul className={`mt-8 flex flex-wrap gap-x-2 gap-y-2 ${isLearning ? 'items-center' : ''}`}>
-                {g.tools.map((tool) => {
-                  const label = tool.i18nKey ? t.ecosystem.tools[tool.i18nKey] : tool.name;
-                  const visible = filter === 'all' || filter === tool.status;
+              <h3 className="label flex items-baseline gap-3 text-platinum lg:col-span-3 lg:pt-2">
+                <span className="text-signal">{String(gi + 1).padStart(2, '0')}</span>
+                {e.groups[g.key]}
+              </h3>
+              <ul className="flex flex-wrap items-baseline gap-x-1 lg:col-span-9">
+                {g.tools.map((tool, ti) => {
+                  const on = visible(tool);
+                  const learning = tool.status === 'learning';
                   return (
-                    <li
-                      key={tool.name}
-                      className={`flex items-center gap-2 rounded-xs border px-3 py-2 text-[0.95rem] tracking-tight transition-[opacity,color,border-color] duration-500 ${
-                        tool.status === 'learning' ? 'border-dashed border-rose/50' : 'border-line'
-                      } ${visible ? 'opacity-100' : 'opacity-20'}`}
-                    >
-                      <span aria-hidden="true" className={`h-1.5 w-1.5 rotate-45 ${tool.status === 'learning' ? 'border border-rose' : 'bg-paper/60'}`} />
-                      {label}
-                      {tool.status === 'learning' && <span className="sr-only">({t.ecosystem.legendLearning})</span>}
+                    <li key={tool.name} className="flex items-baseline">
+                      <span
+                        className={`text-[clamp(1.3rem,2.3vw,2.15rem)] font-medium leading-tight tracking-[-0.025em] transition-[color,opacity] duration-500 ${
+                          on ? 'text-mineral' : 'text-platinum/25'
+                        } ${learning ? 'underline decoration-signal decoration-dashed decoration-1 underline-offset-[0.22em]' : ''}`}
+                      >
+                        {name(tool)}
+                      </span>
+                      {learning && (
+                        <span className="label ml-2 text-signal">
+                          <span className="sr-only">(</span>
+                          {e.filters.learning}
+                          <span className="sr-only">)</span>
+                        </span>
+                      )}
+                      {ti < g.tools.length - 1 && (
+                        <span aria-hidden="true" className="mx-2 text-[clamp(1.3rem,2.3vw,2.15rem)] font-light text-platinum/30">
+                          /
+                        </span>
+                      )}
                     </li>
                   );
                 })}
-                {isLearning && <li className="label ml-auto text-mute">{t.ecosystem.legendLearning}</li>}
               </ul>
-            </motion.section>
+            </motion.div>
           );
         })}
       </div>
 
-      <p className="label mt-6 flex flex-wrap gap-6 text-mute">
+      <div className="label mt-6 flex flex-wrap gap-x-8 gap-y-2 text-platinum">
         <span className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-paper/60" /> {t.ecosystem.legendApplied}
+          <span aria-hidden="true" className="h-px w-6 bg-mineral" /> {e.legendApplied}
         </span>
         <span className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-rose" /> {t.ecosystem.legendLearning}
+          <span aria-hidden="true" className="w-6 border-t border-dashed border-signal" /> {e.legendLearning}
         </span>
-      </p>
+      </div>
     </div>
   );
 }
